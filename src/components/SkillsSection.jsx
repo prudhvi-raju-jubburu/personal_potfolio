@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Database, Layout, Server, Terminal, Sparkles, Zap, Globe2 } from 'lucide-react';
+import { CheckCircle2, Cpu, Database, Layout, Server, Terminal, Sparkles, Zap, Globe2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { floatingSkills, languagesKnown, skillCategories, strengths } from '../data/site';
 import { useIsMobile, usePrefersReducedMotion } from '../hooks/useMedia';
@@ -11,7 +11,9 @@ const categoryIconMap = {
   Terminal,
   Layout,
   Server,
+  Sparkles,
   Database,
+  Cpu,
 };
 
 const SkillsSection = () => {

@@ -59,8 +59,8 @@ const About = () => (
       <p className="section-kicker">About</p>
       <AnimatedHeadline text={profile.headline} />
       <p className="section-lede">
-        I’m {profile.legalName}, a B.Tech CSE student at GMR Institute of Technology and an aspiring software engineer.
-        I build full-stack web products with a bias toward clarity, performance and useful outcomes.
+        I’m {profile.legalName}, a B.Tech CSE student at GMR Institute of Technology with hands-on experience in
+        full-stack development and Generative AI. I build web products and AI-powered applications with a bias toward clarity, reliability and useful outcomes.
       </p>
       <div className="about-facts">
         {aboutFacts.map((fact) => (

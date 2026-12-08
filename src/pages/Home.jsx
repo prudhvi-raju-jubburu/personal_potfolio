@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Code2, FileText, Github, Linkedin, Mail, Cpu, Terminal, ExternalLink, X, ZoomIn, GraduationCap, Trophy, Award, Sparkles, Star, ArrowUpRight, Globe, Layers, Briefcase } from 'lucide-react';
+import { Code2, FileText, Github, Linkedin, Mail, Cpu, Terminal, ExternalLink, X, ZoomIn, GraduationCap, Trophy, Award, Sparkles, Star, ArrowUpRight, Globe, Layers, Briefcase, HeartHandshake } from 'lucide-react';
 import { motion } from 'framer-motion';
 import SkillsSection from '../components/SkillsSection';
 import SkillIcon from '../components/SkillIcon';
@@ -16,13 +16,15 @@ import {
   projects,
   stats,
 } from '../data/site';
-import { useIsMobile, usePrefersReducedMotion } from '../hooks/useMedia';
+import { usePrefersReducedMotion } from '../hooks/useMedia';
 import './Home.css';
 
 const Hero3DCanvas = lazy(() => import('../components/Hero3DCanvas'));
 
 const achieveIcons = {
   Award,
+  Code2,
+  HeartHandshake,
   Trophy,
   Sparkles,
   Star,
@@ -104,7 +106,6 @@ const AnimatedHeadline = ({ text }) => {
 };
 
 const Home = () => {
-  const mobile = useIsMobile();
   const reduced = usePrefersReducedMotion();
   const [selected, setSelected] = useState(null);
   const [selectedCert, setSelectedCert] = useState(null);
@@ -221,21 +222,24 @@ const Home = () => {
             </a>
           </motion.div>
           <div className="social-links-bar">
-            {socialIcons.map(({ icon: Icon, href, label }) => (
-              <motion.a
-                key={label}
-                href={href}
-                className="social-icon-btn"
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                aria-label={label}
-                whileHover={reduced ? {} : { y: -4, scale: 1.08 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Icon size={18} />
-                <span className="social-tooltip">{label}</span>
-              </motion.a>
-            ))}
+            {socialIcons.map((item) => {
+              const Icon = item.icon;
+              return (
+                <motion.a
+                  key={item.label}
+                  href={item.href}
+                  className="social-icon-btn"
+                  target={item.href.startsWith('http') ? '_blank' : undefined}
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  whileHover={reduced ? {} : { y: -4, scale: 1.08 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Icon size={18} />
+                  <span className="social-tooltip">{item.label}</span>
+                </motion.a>
+              );
+            })}
           </div>
         </div>
         <div className="hero-visual">
@@ -272,7 +276,7 @@ const Home = () => {
 
             <div className="hero-floating-logo hero-float-js">
               <Sparkles size={16} className="job-badge-icon" />
-              <span>AI Enthusiast</span>
+              <span>Gen AI Developer</span>
             </div>
           </motion.div>
         </div>
@@ -324,8 +328,9 @@ const Home = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              I’m a B.Tech Computer Science student at GMR Institute of Technology. I care about clean interfaces,
-              reliable backends, and software that still makes sense after the demo.
+              I’m a B.Tech Computer Science student at GMR Institute of Technology with hands-on experience in
+              full-stack development and Generative AI. I care about clean interfaces, reliable backends, and
+              software that still makes sense after the demo.
             </motion.p>
           </Reveal>
           <div className="about-facts">

@@ -132,10 +132,10 @@
   50% { transform: translate(calc(-50% + 10px), calc(-50% - 12px)) scale(var(--depth)); }
 }
 
-/* 4-Card Skills Panel Grid */
+/* 6-Card Skills Panel Grid (3x2 on desktop) */
 .skills-grid-container {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
